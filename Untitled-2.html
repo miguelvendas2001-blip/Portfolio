@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miguel Maggioli | Portfólio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variáveis de Cores (Dark Tech) */
+        :root {
+            --bg-base: #050505;
+            --card-bg: rgba(15, 23, 42, 0.6);
+            --accent-cyan: #00d4ff;
+            --accent-purple: #8b5cf6;
+            --gradient: linear-gradient(135deg, #00d4ff, #8b5cf6);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at top right, rgba(139, 92, 246, 0.1), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(0, 212, 255, 0.05), transparent 40%);
+        }
+
+        h1, h2, h3, .tech-font { font-family: 'Fira Code', monospace; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-base); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-cyan); border-radius: 10px; }
+
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex; justify-content: center;
+            padding: 1rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-size: 0.9rem;
+            font-family: 'Fira Code', monospace;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+        }
+
+        section {
+            padding: 130px 20px 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            display: inline-block;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            padding-bottom: 5px;
+        }
+
+        #inicio {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text { flex: 1.2; }
+        .hero-text h2 { color: var(--accent-cyan); font-size: 1.1rem; margin-bottom: 15px; letter-spacing: 1px; }
+        .hero-text h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; color: #fff; text-shadow: 0 0 20px rgba(255,255,255,0.1); }
+        .hero-text p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 35px; max-width: 500px; }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            animation: floatImage 4s ease-in-out infinite;
+        }
+
+        .profile-pic {
+            width: 320px; height: 320px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 2px solid rgba(0, 212, 255, 0.5);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .profile-pic:hover {
+            border-color: var(--accent-purple);
+            box-shadow: 0 15px 50px rgba(139, 92, 246, 0.3);
+            transform: scale(1.02);
+        }
+
+        .btn-group { display: flex; flex-wrap: wrap; gap: 15px; }
+        
+        .btn {
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.1);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-cyan);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 35px;
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .glass-card:hover { 
+            transform: translateY(-8px); 
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+        }
+
+        .glass-card h3 { color: #fff; margin-bottom: 20px; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+        .glass-card p { margin-bottom: 15px; color: var(--text-muted); }
+        .glass-card ul { list-style: none; margin-top: 15px; }
+        .glass-card ul li { margin-bottom: 12px; color: var(--text-muted); display: flex; align-items: center; }
+        .glass-card ul li::before { content: ">"; color: var(--accent-cyan); font-family: 'Fira Code'; margin-right: 12px; font-weight: bold; }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            transition: all 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--accent-purple);
+            box-shadow: 0 12px 40px rgba(139, 92, 246, 0.15);
+        }
+
+        .project-img {
+            width: 100%; height: 180px; object-fit: cover;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img { transform: scale(1.05); }
+
+        .img-container { overflow: hidden; }
+
+        .project-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; background: var(--bg-base); }
+        .project-content h3 { color: #fff; margin-bottom: 10px; font-size: 1.2rem; }
+        .project-content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; flex-grow: 1; }
+
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tech-tags span {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 5px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        .project-card:hover .tech-tags span { border-color: rgba(139, 92, 246, 0.3); color: var(--accent-purple); }
+
+        #contato { text-align: center; }
+        .contact-box {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.4) 0%, transparent 100%);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 50px 20px;
+            border-radius: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .contact-box p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 30px; }
+
+        footer { text-align: center; padding: 30px; color: #555; font-family: 'Fira Code', monospace; font-size: 0.85rem; margin-top: 50px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes floatImage { 
+            0% { transform: translateY(0px); } 
+            50% { transform: translateY(-15px); } 
+            100% { transform: translateY(0px); } 
+        }
+
+        @media (max-width: 768px) {
+            #inicio { flex-direction: column; text-align: center; padding-top: 120px; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .btn-group { justify-content: center; }
+            .about-grid { grid-template-columns: 1fr; }
+            nav a { margin: 0 10px; font-size: 0.8rem; }
+            .profile-pic { width: 240px; height: 240px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+    </nav>
+
+    <section id="inicio">
+        <div class="hero-text">
+            <h2 class="tech-font">> Hello World_</h2>
+            <h1>E aí, beleza? <br>Sou o Miguel.</h1>
+            <p>Tenho 16 anos e sou desenvolvedor em formação. Gosto de resolver problemas e criar coisas na internet usando código, automação e Inteligência Artificial.</p>
+            <div class="btn-group">
+                <a href="#projetos" class="btn btn-primary">Ver Projetos</a>
+                <a href="https://github.com/miguelvendas2001-blip" target="_blank" class="btn btn-outline">Meu GitHub</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://i.postimg.cc/JnnvjDG3/Whats-App-Image-2026-04-27-at-13-05-56.jpg" alt="Miguel Maggioli" class="profile-pic" onerror="this.src='https://via.placeholder.com/320x320/0f172a/00d4ff?text=Erro'">
+        </div>
+    </section>
+
+    <section id="sobre">
+        <h2 class="section-title">Um pouco sobre mim</h2>
+        <div class="about-grid">
+            <div class="glass-card">
+                <h3>Resumo da Ópera</h3>
+                <p>Faz mais ou menos um ano que mergulhei de cabeça na programação. Atualmente tô no 2º ano do Ensino Médio e faço Técnico em Análise e Desenvolvimento de Sistemas (no Dom José de Camargo Barros).</p>
+                <p>Meu foco agora é conseguir minha primeira oportunidade na área de tecnologia. Quero colocar a mão na massa em projetos reais, ajudar a equipe a resolver B.Os e evoluir todo dia.</p>
+            </div>
+            
+            <div class="glass-card">
+                <h3>O que eu uso</h3>
+                <ul>
+                    <li><strong>Linguagens:</strong> Python, HTML, CSS, JavaScript (básico)</li>
+                    <li><strong>IA & Automação:</strong> Gemini API, OpenAI, Prompts, n8n</li>
+                    <li><strong>Backend & Dados:</strong> Supabase (PostgreSQL), APIs</li>
+                    <li><strong>Ferramentas de Batalha:</strong> Git/GitHub, VS Code, LiveKit</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos">
+        <h2 class="section-title">Meus Projetos</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div class="img-container">
+                    <img src="https://i.postimg.cc/7bvRvKXQ/Whats-App-Image-2026-04-27-at-13-34-40.jpg" alt="Jarvis" class="project-img" onerror="this.src='https://via.placeholder.com/400x200/0f172a/8b5cf6?text=Erro'">
+                </div>
+                <div class="project-content">
+                    <h3>Jarvis — Assistente IA</h3>
+                    <p>Assistente virtual que te ouve e responde. Feito com LiveKit + Gemini AI e interface desktop em Python. Tem até visão de tela, memória com mem0 e automações via n8n.</p>
+                    <div class="tech-tags">
+                        <span>Python</span><span>FastAPI</span><span>LiveKit</span><span>Gemini</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="img-container">
+                    <img src="https://i.postimg.cc/qvFjWbRg/Whats-App-Image-2026-04-27-at-13-36-49.jpg" alt="Padaria Suíça" class="project-img" onerror="this.src='https://via.placeholder.com/400x200/0f172a/00d4ff?text=Erro'">
+                </div>
+                <div class="project-content">
+                    <h3>Padaria Suíça — Delivery</h3>
+                    <p>Cardápio digital que calcula o preço de tudo via JavaScript e já cospe o pedido todo organizado direto no WhatsApp do dono da padaria. Rápido e prático.</p>
+                    <div class="tech-tags">
+                        <span>HTML/CSS</span><span>JS</span><span>Python</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="img-container">
+                    <img src="https://i.postimg.cc/MGdRhXtt/Whats-App-Image-2026-04-27-at-14-05-38.jpg" alt="Sistema Full-Stack" class="project-img" onerror="this.src='https://via.placeholder.com/400x200/0f172a/00d4ff?text=Erro'">
+                </div>
+                <div class="project-content">
+                    <h3>Sistema Full-Stack</h3>
+                    <p>Aplicações ligando o visual (Frontend) com o banco de dados (Supabase/PostgreSQL) para gerenciar dados reais e criar uma lógica personalizada pro usuário.</p>
+                    <div class="tech-tags">
+                        <span>Supabase</span><span>SQL</span><span>Backend</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contato">
+        <div class="contact-box">
+            <h2 class="section-title" style="margin-bottom: 20px;">Contato</h2>
+            <p>Tô procurando minha primeira vaga como dev. Se quiser bater um papo sobre projetos, IA, ou tiver uma oportunidade na sua empresa, é só me chamar!</p>
+            
+            <div class="btn-group" style="justify-content: center; margin-top: 30px;">
+                <a href="https://wa.me/5519998110390" target="_blank" class="btn btn-primary">WhatsApp</a>
+                <a href="https://github.com/miguelvendas2001-blip" target="_blank" class="btn btn-outline">GitHub</a>
+                <a href="mailto:miguel.vendas2001@gmail.com" class="btn btn-outline">E-mail</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Desenvolvido por Miguel Maggioli. 2026.</p>
+    </footer>
+
+</body>
+</html>
